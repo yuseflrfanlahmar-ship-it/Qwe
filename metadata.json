@@ -1,0 +1,6 @@
+{
+  "name": "الميزان المحاسبي",
+  "description": "نظام محاسبي متكامل لإدارة الشركات والمحلات التجارية بواجهة عربية RTL مع المبيعات والمشتريات والمخزون والمحاسبة المالية وتعدد العملات.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

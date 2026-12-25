@@ -1,0 +1,17 @@
+<resources>
+    <string name="app_name">الميزان المحاسبي</string>
+    <string name="app_tagline">النظام المحاسبي المتكامل لإدارة الشركات والمحلات التجارية</string>
+    <string name="sign_in_google">تسجيل الدخول عبر Google</string>
+    <string name="demo_mode_badge">وضع تجريبي منفصل</string>
+    <string name="real_mode_badge">سحابة فعلية متزامنة</string>
+    <string name="nav_dashboard">الرئيسية</string>
+    <string name="nav_sales">المبيعات</string>
+    <string name="nav_inventory">المخزون</string>
+    <string name="nav_accounting">المحاسبة</string>
+    <string name="nav_more">المزيد</string>
+    <string name="nav_purchases">المشتريات</string>
+    <string name="nav_contacts">العملاء والموردون</string>
+    <string name="nav_reports">التقارير</string>
+    <string name="nav_users">الصلاحيات</string>
+    <string name="nav_settings">الإعدادات</string>
+</resources>

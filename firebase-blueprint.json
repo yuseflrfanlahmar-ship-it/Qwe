@@ -1,0 +1,216 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Company profile, currency rates, theme preference, and active role",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "companyName": { "type": "string" },
+        "defaultCurrency": { "type": "string", "enum": ["YER", "SAR", "USD"] },
+        "taxRate": { "type": "number" },
+        "usdRate": { "type": "number" },
+        "sarRate": { "type": "number" },
+        "darkModeEnabled": { "type": "boolean" },
+        "activeRole": { "type": "string", "enum": ["MANAGER", "ACCOUNTANT", "SALESPERSON", "WAREHOUSE"] },
+        "email": { "type": "string" },
+        "displayName": { "type": "string" },
+        "phone": { "type": "string" },
+        "address": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Set with FieldValue.serverTimestamp()" },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Set with FieldValue.serverTimestamp()" }
+      },
+      "required": ["userId", "companyName", "defaultCurrency", "taxRate", "usdRate", "sarRate", "darkModeEnabled", "activeRole", "createdAt", "updatedAt"]
+    },
+    "Product": {
+      "title": "Product",
+      "description": "Inventory item with pricing, barcode, warehouse, stock levels, and expiry",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string" },
+        "barcode": { "type": "string" },
+        "category": { "type": "string" },
+        "unit": { "type": "string" },
+        "warehouse": { "type": "string" },
+        "costPrice": { "type": "number" },
+        "salePrice": { "type": "number" },
+        "stockQty": { "type": "number" },
+        "minStock": { "type": "number" },
+        "currency": { "type": "string", "enum": ["YER", "SAR", "USD"] },
+        "expiryDate": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["name", "barcode", "category", "unit", "warehouse", "costPrice", "salePrice", "stockQty", "minStock", "currency", "createdAt", "updatedAt"]
+    },
+    "Contact": {
+      "title": "Contact",
+      "description": "Customer or supplier account with balance, credit limit, and due date",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string" },
+        "type": { "type": "string", "enum": ["CUSTOMER", "SUPPLIER"] },
+        "phone": { "type": "string" },
+        "email": { "type": "string" },
+        "address": { "type": "string" },
+        "balance": { "type": "number" },
+        "creditLimit": { "type": "number" },
+        "currency": { "type": "string", "enum": ["YER", "SAR", "USD"] },
+        "dueDate": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["name", "type", "balance", "creditLimit", "currency", "createdAt", "updatedAt"]
+    },
+    "Invoice": {
+      "title": "Invoice",
+      "description": "Sales, purchase, or return invoice with multi-currency exchange rate",
+      "type": "object",
+      "properties": {
+        "invoiceNumber": { "type": "string" },
+        "kind": { "type": "string", "enum": ["SALE", "SALE_RETURN", "PURCHASE", "PURCHASE_RETURN"] },
+        "contactId": { "type": "string" },
+        "contactName": { "type": "string" },
+        "paymentMethod": { "type": "string", "enum": ["CASH", "CREDIT", "BANK"] },
+        "currency": { "type": "string", "enum": ["YER", "SAR", "USD"] },
+        "exchangeRate": { "type": "number" },
+        "subtotal": { "type": "number" },
+        "discount": { "type": "number" },
+        "tax": { "type": "number" },
+        "total": { "type": "number" },
+        "amountPaid": { "type": "number" },
+        "status": { "type": "string", "enum": ["POSTED", "CANCELLED"] },
+        "items": { "type": "array" },
+        "notes": { "type": "string" },
+        "createdBy": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["invoiceNumber", "kind", "contactId", "contactName", "paymentMethod", "currency", "exchangeRate", "subtotal", "discount", "tax", "total", "amountPaid", "status", "items", "createdBy", "createdAt", "updatedAt"]
+    },
+    "LedgerAccount": {
+      "title": "LedgerAccount",
+      "description": "Chart of accounts entry with live balance",
+      "type": "object",
+      "properties": {
+        "code": { "type": "string" },
+        "name": { "type": "string" },
+        "type": { "type": "string", "enum": ["ASSET", "LIABILITY", "EQUITY", "REVENUE", "EXPENSE"] },
+        "balance": { "type": "number" },
+        "currency": { "type": "string", "enum": ["YER", "SAR", "USD"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["code", "name", "type", "balance", "currency", "createdAt", "updatedAt"]
+    },
+    "JournalEntry": {
+      "title": "JournalEntry",
+      "description": "Double-entry accounting journal record",
+      "type": "object",
+      "properties": {
+        "entryNumber": { "type": "string" },
+        "reference": { "type": "string" },
+        "description": { "type": "string" },
+        "currency": { "type": "string", "enum": ["YER", "SAR", "USD"] },
+        "exchangeRate": { "type": "number" },
+        "totalDebit": { "type": "number" },
+        "totalCredit": { "type": "number" },
+        "entryDate": { "type": "string" },
+        "status": { "type": "string", "enum": ["POSTED", "REVERSED"] },
+        "lines": { "type": "array" },
+        "createdBy": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["entryNumber", "reference", "description", "currency", "exchangeRate", "totalDebit", "totalCredit", "entryDate", "status", "lines", "createdBy", "createdAt", "updatedAt"]
+    },
+    "Voucher": {
+      "title": "Voucher",
+      "description": "Receipt or payment cash/bank voucher",
+      "type": "object",
+      "properties": {
+        "voucherNumber": { "type": "string" },
+        "kind": { "type": "string", "enum": ["RECEIPT", "PAYMENT"] },
+        "contactId": { "type": "string" },
+        "contactName": { "type": "string" },
+        "accountCode": { "type": "string" },
+        "amount": { "type": "number" },
+        "currency": { "type": "string", "enum": ["YER", "SAR", "USD"] },
+        "exchangeRate": { "type": "number" },
+        "paymentMethod": { "type": "string", "enum": ["CASH", "BANK"] },
+        "description": { "type": "string" },
+        "createdBy": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["voucherNumber", "kind", "contactId", "contactName", "accountCode", "amount", "currency", "exchangeRate", "paymentMethod", "description", "createdBy", "createdAt", "updatedAt"]
+    },
+    "StaffMember": {
+      "title": "StaffMember",
+      "description": "User role assignment and granular permissions",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string" },
+        "email": { "type": "string" },
+        "role": { "type": "string", "enum": ["MANAGER", "ACCOUNTANT", "SALESPERSON", "WAREHOUSE"] },
+        "active": { "type": "boolean" },
+        "permissions": { "type": "array" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["name", "email", "role", "active", "permissions", "createdAt", "updatedAt"]
+    },
+    "AuditLog": {
+      "title": "AuditLog",
+      "description": "Immutable activity and modification audit trail",
+      "type": "object",
+      "properties": {
+        "actorName": { "type": "string" },
+        "actorRole": { "type": "string" },
+        "action": { "type": "string" },
+        "entityType": { "type": "string" },
+        "summary": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["actorName", "actorRole", "action", "entityType", "summary", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "UserProfile" },
+      "description": "Authenticated user's company profile and accounting settings"
+    },
+    "/users/{userId}/products/{productId}": {
+      "schema": { "$ref": "Product" },
+      "description": "Company inventory items"
+    },
+    "/users/{userId}/contacts/{contactId}": {
+      "schema": { "$ref": "Contact" },
+      "description": "Customers and suppliers"
+    },
+    "/users/{userId}/invoices/{invoiceId}": {
+      "schema": { "$ref": "Invoice" },
+      "description": "Sales, purchases, and return invoices"
+    },
+    "/users/{userId}/accounts/{accountId}": {
+      "schema": { "$ref": "LedgerAccount" },
+      "description": "Chart of accounts"
+    },
+    "/users/{userId}/journal_entries/{entryId}": {
+      "schema": { "$ref": "JournalEntry" },
+      "description": "Double-entry journal records"
+    },
+    "/users/{userId}/vouchers/{voucherId}": {
+      "schema": { "$ref": "Voucher" },
+      "description": "Receipt and payment vouchers"
+    },
+    "/users/{userId}/staff_members/{memberId}": {
+      "schema": { "$ref": "StaffMember" },
+      "description": "Staff accounts and permissions"
+    },
+    "/users/{userId}/audit_logs/{logId}": {
+      "schema": { "$ref": "AuditLog" },
+      "description": "Immutable operation audit log"
+    }
+  }
+}
